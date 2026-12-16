@@ -1,0 +1,13 @@
+package status
+
+// EXECUTION
+const (
+	CODE_WAITING        = "WAITING"
+	CODE_RUNNING        = "RUNNING"
+	CODE_DONE           = "DONE"
+	CODE_CANCEL         = "CANCEL"
+	CODE_TIMEOUT        = "TIMEOUT"
+	CODE_GPUOVER        = "GPU-OVER"
+	CODE_ERROR          = "ERROR"
+	CODE_PLATFORM_ERROR = "PLATFROM_ERROR"
+)
