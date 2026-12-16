@@ -1,0 +1,8 @@
+# 빌드 산출물
+core/*/src/main
+
+# k8s Secret
+k8s/init/secret/
+
+# 이미지 아카이브
+*.tar
