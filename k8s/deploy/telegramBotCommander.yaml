@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: s-telegram-bot-commander
+  namespace: dev-workload-pipeline-mng
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: s-telegram-bot-commander
+    spec:
+      imagePullSecrets:
+        - name: ketiops-msa-repo
+      nodeSelector:
+        dev: dev-workload-pipeline-mng
+      containers:
+        - name: telegram-bot-commander
+          image: registry.example.com:5000/dev-ketiops-msa/telegram_bot_commander:gy-v0.0.1
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: dev-workload-pipeline-mng-mysql-secret
+            - secretRef:
+                name: dev-workload-pipeline-mng-telegram-secret
+          resources:
+            requests:
+              cpu: 100m
+          volumeMounts:
+            - name: data-path
+              mountPath: /data/workload-pipeline-mng
+      volumes:
+        - name: data-path
+          nfs:
+            server: nfs.example.com
+            path: /pv/workload-pipeline-mng/dev-workload-pipeline-mng/opt/workload-pipeline-mng
