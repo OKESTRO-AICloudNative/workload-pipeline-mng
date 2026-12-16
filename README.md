@@ -17,8 +17,9 @@
 | `db` | 테이블 스키마 |
 | `k8s` | 초기 설정 및 배포 yaml |
 | `tools` | RabbitMQ, 모니터링 설치 도구 |
+| `utility` | 작업 디렉터리 초기화, 샘플 입력 생성 스크립트 |
+| `test` | API 테스트용 Postman 컬렉션 |
 | `docs` | 기술 문서, 명세, 설치 가이드 |
-
 
 
 ## 요구 사항
@@ -63,7 +64,7 @@ kubectl apply -f k8s/init/storageclass/sc.yaml
 | `dev-workload-pipeline-mng-mq-secret` | `MQ_IP`, `MQ_PORT`, `MQ_USER`, `MQ_PW` |
 | `dev-workload-pipeline-mng-rest-secret` | `REST_ADDRESS`, `COMMUNICATOR_PORT`, `SERVICE_MANAGER_PORT` |
 | `dev-workload-pipeline-mng-telegram-secret` | `BOT_NAME`, `BOT_TOKEN`, `CHAT_ID` |
-| `dev-workload-pipeline-mng-docker-secret` | `REPOSITORY_USERNAME`, `REPOSITORY_PW` |
+| `dev-workload-pipeline-mng-docker-secret` | `REPOSITORY_1_ADDR`, `REPOSITORY_USERNAME`, `REPOSITORY_PW` |
 | `ketiops-msa-repo` | 레지스트리 pull 인증 (`docker-registry` 타입) |
 
 ```bash
@@ -134,7 +135,7 @@ curl -X POST $ADDR/submit -d '{
   "args":{
     "runtime":{"language":"python","lang_version":"3.12","baseimage":"python:3.12-alpine","install_packages":""},
     "workpath":{"base_path":"/data/workload-pipeline-mng/dataset","user_work_path":"/home/aimsa/dataset","user_tmp_path":"/home/aimsa/tmp"},
-    "resources":{"resource_type":"GPU","vram":"3"},
+    "resources":{"resource_type":"G","vram":"3"},
     "service":{"ports":[{"random_flag":"Y","name":"web","protocol":"TCP","container_port":8080}]}
   },
   "status":"SUBMIT_START"}'
@@ -151,6 +152,8 @@ curl -X POST $ADDR/execution -d '{"id":"user01","project":"test","t_no":"<t_no>"
 
 - `type`: `source`(소스로 이미지 생성) 또는 `image`(이미지 파일 제출)
 - `runtime.language`: `python`, `golang`, `R`
+- `resources.resource_type`: `N`(CPU), `G`(물리 GPU), `M`(MIG), `A`(아무 GPU). 꼭 넣어야 하며, `vram`은 최소 VRAM(GB)입니다.
+- 이미지는 `{REPOSITORY_1_ADDR}/{project}/...`로 푸시됩니다. 레지스트리에 `project`와 같은 이름의 프로젝트가 있어야 합니다.
 - `service.ports`: 외부 노출 포트입니다. 생략할 수 있고, `random_flag`가 `N`이면 `node_port`를 직접 지정합니다.
 - 진행 상태와 결과는 Telegram 알림으로 받거나, 봇 명령으로 조회합니다.
 

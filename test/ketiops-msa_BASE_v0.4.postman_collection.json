@@ -1,0 +1,568 @@
+{
+	"info": {
+		"_postman_id": "fb1035a5-2373-4f95-bf3b-5ded6623960f",
+		"name": "[workload-pipeline-mng] ketiops-msa_BASE_v0.4",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "0"
+	},
+	"item": [
+		{
+			"name": "SUBMIT_START_GOLANG",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"path\": \"/data/workload-pipeline-mng/test/submit/testuser/0000-00-00_00:00:00\",\r\n    \"file_name\": \"testuser.tar\",\r\n    \"type\": \"source\",\r\n    \"server\" : \"1\",\r\n    \"auto_start\": \"N\",\r\n    \"args\": {\r\n        \"runtime\": {\r\n    \t\t    \"language\": \"golang\",\r\n \t\t        \"lang_version\": \"1.20\",\r\n     \t\t    \"baseimage\": \"golang:1.20-alpine\",\r\n     \t\t    \"install_packages\": \"apt-get update && apt-get install -y make build-essential wget curl tar\"\r\n        },\r\n        \"workpath\": {\r\n            \"base_path\": \"/data/workload-pipeline-mng/dataset\",\r\n            \"user_work_path\": \"/home/aimsa/dataset\",\r\n            \"user_tmp_path\": \"/home/aimsa/tmp\"\r\n        },\r\n        \"resources\": {\r\n            \"is_mig\": \"N\",\r\n            \"vram\": \"3\"\r\n        },\r\n        \"service\": {\r\n            \"access_port\": \"123\"\r\n        }\r\n    },\r\n    \"status\": \"SUBMIT_START\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_START_PYTHON",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"path\": \"/data/workload-pipeline-mng/test/submit/testuser/0000-00-00_00:00:00\",\r\n    \"file_name\": \"testuser.tar\",\r\n    \"type\": \"source\",\r\n    \"server\" : \"1\",\r\n    \"auto_start\": \"N\",\r\n    \"args\": {\r\n        \"runtime\": {\r\n    \t\t    \"language\": \"python\",\r\n \t\t        \"lang_version\": \"3.12\",\r\n     \t\t    \"baseimage\": \"python:3.12-alpine\",\r\n     \t\t    \"install_packages\": \"apt-get update && apt-get install -y make build-essential wget curl tar\"\r\n        },\r\n        \"workpath\": {\r\n            \"base_path\": \"/data/workload-pipeline-mng/dataset\",\r\n            \"user_work_path\": \"/home/aimsa/dataset\",\r\n            \"user_tmp_path\": \"/home/aimsa/tmp\"\r\n        },\r\n        \"resources\": {\r\n            \"is_mig\": \"N\",\r\n            \"vram\": \"3\"\r\n        },\r\n        \"service\": {\r\n            \"access_port\": \"123\"\r\n        }\r\n    },\r\n    \"status\": \"SUBMIT_START\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_START_R",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"path\": \"/data/workload-pipeline-mng/test/submit/testuser/0000-00-00_00:00:00\",\r\n    \"file_name\": \"testuser.tar\",\r\n    \"type\": \"source\",\r\n    \"server\" : \"1\",\r\n    \"auto_start\": \"N\",\r\n    \"args\": {\r\n        \"runtime\": {\r\n    \t\t    \"language\": \"R\",\r\n \t\t        \"lang_version\": \"4.3.3\",\r\n     \t\t    \"baseimage\": \"r-minimal\",\r\n     \t\t    \"install_packages\": \"apt-get update && apt-get install -y make build-essential wget curl tar\"\r\n        },\r\n        \"workpath\": {\r\n            \"base_path\": \"/data/workload-pipeline-mng/dataset\",\r\n            \"user_work_path\": \"/home/aimsa/dataset\",\r\n            \"user_tmp_path\": \"/home/aimsa/tmp\"\r\n        },\r\n        \"resources\": {\r\n            \"is_mig\": \"N\",\r\n            \"vram\": \"3\"\r\n        },\r\n        \"service\": {\r\n            \"access_port\": \"123\"\r\n        }\r\n    },\r\n    \"status\": \"SUBMIT_START\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_STOP",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_STOP\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_COMPLETE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_COMPLETE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_CANCEL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_CANCEL\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_ERROR",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_ERROR\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_PAUSE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_PAUSE\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SUBMIT_RESUME",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"SUBMIT_RESUME\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{SUBMIT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{SUBMIT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PROJECT_DELETION",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"111\",\r\n    \"status\": \"PROJECT_DELETION\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{PROJECT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{PROJECT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PROJECT_CREATION",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"111\",\r\n    \"start_time\": \"2025-08-29_14:00:00\",\r\n    \"end_time\": \"2026-12-31_23:59:59\",\r\n    \"timeout\": \"3600\",\r\n    \"activation\" : \"Y\",\r\n    \"resources\" : \"[\\\"CPU\\\", \\\"FPU\\\"]\",\r\n    \"status\": \"PROJECT_CREATION\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{PROJECT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{PROJECT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "USER_CREATION",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"1212\",\r\n    \"project\": \"test\",\r\n    \"name\": \"토토로\",\r\n    \"hash\": \"!@#$%^&*()\",\r\n    \"type\": \"challenger\",\r\n    \"credit\" : \"8888\",\r\n    \"activation\" : \"Y\",\r\n    \"status\": \"USER_CREATION\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{USER_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{USER_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "USER_ACCESS",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"ip_address\": \"192.0.2.10\",\r\n    \"time_stamp\": \"2024-08-29_10:12:43\",\r\n    \"status\": \"USER_ACCESS\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{USER_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{USER_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "USER_DELETION",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"1212\",\r\n    \"project\": \"test\",\r\n    \"status\": \"USER_DELETION\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{USER_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{USER_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "USER_MODIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"1212\",\r\n    \"project\": \"test\",\r\n    \"name\": \"에디\",\r\n    \"hash\": \"!@#$%^&*()\",\r\n    \"type\": \"challenger\",\r\n    \"credit\" : \"4\",\r\n    \"activation\" : \"Y\",\r\n    \"status\": \"USER_MODIFY\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{USER_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{USER_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PROJECT_MODIFY",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"name\": \"111\",\r\n    \"start_time\": \"2025-08-29_14:00:00\",\r\n    \"end_time\": \"2026-12-31_23:59:59\",\r\n    \"timeout\": \"3600\",\r\n    \"activation\" : \"Y\",\r\n    \"resources\" : \"[\\\"CPU\\\", \\\"F12PU\\\"]\",\r\n    \"status\": \"PROJECT_MODIFY\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{PROJECT_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{PROJECT_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "EXECUTION_REQUEST",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"project\": \"test\",\r\n    \"status\": \"EXECUTION_REQUEST\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{EXECUTION_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{EXECUTION_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "EXECUTION_CANCEL",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"track\": \"test\",\r\n    \"status\": \"EXECUTION_CANCEL\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{EXECUTION_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{EXECUTION_PATH}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "TEST-MESSAGE",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"id\": \"testuser\",\r\n    \"track\": \"law_track_1\",\r\n    \"path\": \"/opt/ainewt/ai-msa/law_track_1/submit/testuser/0000-00-00_00:00:00\",\r\n    \"file_name\": \"testuser.tar\",\r\n    \"server\" : \"1\",\r\n    \"auto_start\": \"Y\",\r\n    \"status\": \"SUBMIT_START\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{COMMUNICATOR_ADDR}}/{{TEST_PATH}}",
+					"host": [
+						"{{COMMUNICATOR_ADDR}}"
+					],
+					"path": [
+						"{{TEST_PATH}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "COMMUNICATOR_ADDR",
+			"value": "workload-pipeline-mng.example.com:30090",
+			"type": "string"
+		},
+		{
+			"key": "SUBMIT_PATH",
+			"value": "submit",
+			"type": "string"
+		},
+		{
+			"key": "MANAGE_PATH",
+			"value": "manage",
+			"type": "string"
+		},
+		{
+			"key": "EXECUTION_PATH",
+			"value": "execution",
+			"type": "string"
+		},
+		{
+			"key": "ANSWER_COLLECTOR_ADDR",
+			"value": "workload-pipeline-mng.example.com:30089",
+			"type": "string"
+		},
+		{
+			"key": "TEST_PATH",
+			"value": "test",
+			"type": "string"
+		},
+		{
+			"key": "PROJECT_PATH",
+			"value": "projects",
+			"type": "string"
+		},
+		{
+			"key": "USER_PATH",
+			"value": "users",
+			"type": "string"
+		}
+	]
+}

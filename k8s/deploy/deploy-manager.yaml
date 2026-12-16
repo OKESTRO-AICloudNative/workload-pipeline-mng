@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: s-deploy-manager
+  namespace: dev-workload-pipeline-mng
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: s-deploy-manager
+    spec:
+      imagePullSecrets:
+        - name: ketiops-msa-repo
+      nodeSelector:
+        dev: dev-workload-pipeline-mng
+      containers:
+        - name: deploy-manager
+          image: registry.example.com:5000/dev-ketiops-msa/deploy-manager:gy-v0.0.1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+          envFrom:
+            - secretRef:
+                name: dev-workload-pipeline-mng-mysql-secret
+            - secretRef:
+                name: dev-workload-pipeline-mng-mq-secret
+            - secretRef:
+                name: dev-workload-pipeline-mng-telegram-secret
