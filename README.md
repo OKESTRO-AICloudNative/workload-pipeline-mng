@@ -167,3 +167,13 @@ curl -X POST $ADDR/execution -d '{"id":"user01","project":"test","t_no":"<t_no>"
 | `/info {t_no}` | 작업 상태 정보 |
 | `/status {project}` | 프로젝트별 최종 상태 |
 | `/server` | 사용자별 최종 사용 서버 |
+
+## 라이선스
+
+이 저장소는 [GNU LGPL-3.0](LICENSE)을 따릅니다. 네트워크 서비스로 활용하는 경우에는 AGPL-3.0 조건으로 보완하는 과제 공통 이중 라이선스 정책을 따르며, 유료 서비스로 활용하려면 별도로 협의해 주세요.
+
+`tools/monitoring`의 파일 중 Apache-2.0 표시가 있는 파일은 [Apache-2.0](tools/monitoring/LICENSE-APACHE-2.0)을 따릅니다.
+
+## 사사
+
+이 연구는 2026년도 정부(과학기술정보통신부)의 재원으로 정보통신기획평가원의 지원을 받아 수행되었습니다. (RS-2026-25507506, AI반도체 특화 클라우드 네이티브 SW 스택 및 모델 허브 기술 개발)
