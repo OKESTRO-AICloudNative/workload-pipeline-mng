@@ -172,6 +172,7 @@ curl -X POST $ADDR/execution -d '{"id":"user01","project":"test","t_no":"<t_no>"
 
 | 파일 | 출처 | 라이선스 |
 |---|---|---|
+| 아래 파일을 제외한 전체 | 이 저장소 | [LGPL-3.0](LICENSE) |
 | `tools/monitoring/dcgm-exporter.yaml`<br>`tools/monitoring/service-monitor.yaml` | [NVIDIA/dcgm-exporter](https://github.com/NVIDIA/dcgm-exporter) | [Apache-2.0](tools/monitoring/LICENSE-APACHE-2.0) |
 | `tools/monitoring/kube-prometheus-stack.values` | [prometheus-community/helm-charts](https://github.com/prometheus-community/helm-charts) | [Apache-2.0](tools/monitoring/LICENSE-APACHE-2.0) |
 | `tools/rabbit-mq/config/rabbitmq.conf` | [rabbitmq/rabbitmq-server](https://github.com/rabbitmq/rabbitmq-server) | [MPL-2.0](https://www.mozilla.org/MPL/2.0/) |
